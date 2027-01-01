@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elemental Archive</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="frame"><div class="inner">
+<i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+
+<svg class="lantern" viewBox="405 118 494 812" role="img" aria-label="Lantern emblem">
+  <g fill="none" stroke="#e0a857" stroke-width="22">
+    <path d="M521 297V255C521 190 580 133 653 133S786 190 786 255V297"/>
+    <path d="M526 357H780V377L866 446H434L527 377Z"/>
+    <path d="M444 458L525 832H779L862 458M542 458L573 826M765 458L729 826"/>
+  </g>
+  <path fill="#e0a857" d="M482 296H570L583 274H722L740 296H825V330H482ZM508 826H793V867H508ZM483 888H824V927H483ZM653 529L697 652L653 773L608 652Z"/>
+</svg>
+<p class="society">THE LANTERN WATCH SOCIETY</p>
+<div class="rule"></div>
+
+<main><h1 id="element">Elemental Archive</h1><svg id="solid" viewBox="0 0 120 120" style="width:180px;max-width:100%" aria-hidden="true"></svg><div class="rule"></div><p class="t" style="font-style:italic">Let us understand what shapes us.</p><p class="msg">Elemental record — design preview</p><a href="archive.html" style="color:#e0a857">Return to the Archive</a></main>
+<div class="rose" aria-hidden="true"><b></b><s></s>
+  <svg viewBox="-50 -50 100 100"><circle r="28" fill="none" stroke="#e0a857" stroke-width="3"/><path fill="#e0a857" d="M0-50L7-7L38 0L7 7L0 50L-7 7L-38 0L-7-7ZM24-24L9 0L24 24L0 9L-24 24L-9 0L-24-24L0-9Z"/></svg>
+<s></s><b></b></div>
+</div></div>
+
+<script>const records=[{"name":"Aether","svg":"<g transform=\"translate(60 60) scale(.30) translate(-912 -682)\" stroke=\"#e0a857\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M868 548H956L1004 576 1055 659V710L1005 789 961 817H863L818 789 770 710V659L820 576Z\" fill=\"#100e0c\"/><path d=\"M820 576 912 594 1004 576 M912 594V683L834 729 770 659 M912 683 990 729 1055 659 M834 729 863 817 M990 729 961 817\" fill=\"none\"/></g>"},{"name":"Fire","svg":"<g transform=\"translate(60 60) scale(.30) translate(-243 -201)\" stroke=\"#e0a857\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M243 77 388 327H99Z\" fill=\"#100e0c\"/><path d=\"M243 77V243L99 327 M243 243 388 327\" fill=\"none\"/></g>"},{"name":"Water","svg":"<g transform=\"translate(60 60) scale(.30) translate(-434 -685)\" stroke=\"#e0a857\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M434 538 563 613V757L434 832 305 757V613Z\" fill=\"#100e0c\"/><path d=\"M434 538 353 639 305 613 M434 538 515 639 563 613 M353 639H515L434 775Z M353 639 305 757 434 775 563 757 515 639 M434 775V832\" fill=\"none\"/></g>"},{"name":"Earth","svg":"<g transform=\"translate(60 60) scale(.30) translate(-684 -199)\" stroke=\"#e0a857\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M684 51 813 127V273L684 348 555 273V127Z\" fill=\"#100e0c\"/><path d=\"M555 127 684 200 813 127 M684 200V348\" fill=\"none\"/></g>"},{"name":"Air","svg":"<g transform=\"translate(60 60) scale(.30) translate(-1125 -196)\" stroke=\"#e0a857\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M1125 48 1254 124V272L1125 345 996 272V124Z\" fill=\"#100e0c\"/><path d=\"M996 124H1254L1125 345Z\" fill=\"none\"/></g>"}];const record=records.find(r=>r.name.toLowerCase()===new URLSearchParams(location.search).get('element'));if(record){document.getElementById('element').textContent=record.name;document.getElementById('solid').innerHTML=record.svg;document.title=record.name+' | The Archive';}</script></body>
+</html>
