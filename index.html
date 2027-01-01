@@ -4,48 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reference</title>
-<style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: #100e0c; color: #f3dcae; font: 18px/1.35 "EB Garamond", "Crimson Text", Garamond, "Noto Serif", Georgia, serif; text-align: center; padding: 8px; }
-.frame { max-width: 680px; margin: 0 auto; border: 2px solid #e0a857; padding: 6px; }
-.inner { position: relative; border: 1px solid #e0a857; padding: 20px 12px; }
-.inner > i { position: absolute; width: 16px; height: 16px; background: #100e0c; border: 0 solid #e0a857; }
-.tl { top: -1px; left: -1px; border-width: 0 1px 1px 0 !important; border-radius: 0 0 100% 0; }
-.tr { top: -1px; right: -1px; border-width: 0 0 1px 1px !important; border-radius: 0 0 0 100%; }
-.bl { bottom: -1px; left: -1px; border-width: 1px 1px 0 0 !important; border-radius: 0 100% 0 0; }
-.br { bottom: -1px; right: -1px; border-width: 1px 0 0 1px !important; border-radius: 100% 0 0 0; }
-.lantern { display: block; width: 40px; height: 66px; margin: 0 auto 10px; }
-.society, .label, .code, h1, .go, li { color: #e0a857; }
-.society { font-size: 11px; letter-spacing: 2px; white-space: nowrap; }
-.rule { position: relative; height: 1px; background: #e0a857; margin: 18px 6px; }
-.rule:after { content: ""; position: absolute; left: 50%; top: -4px; width: 9px; height: 9px; margin-left: -4px; background: #e0a857; box-shadow: 0 0 0 6px #100e0c; transform: rotate(45deg); }
-.label { font-size: 12px; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 8px; }
-.num { width: 44px; height: 28px; vertical-align: middle; margin-left: 8px; }
-h1 { font-size: 32px; font-weight: normal; font-style: italic; line-height: 1.2; margin-bottom: 14px; }
-p.t { max-width: 26em; margin: 0 auto 12px; }
-.code { font-size: 22px; letter-spacing: 6px; word-spacing: 6px; padding-left: 6px; }
-form { display: flex; margin-top: 44px; }
-input, button, .go { font: italic 18px Georgia, serif; color: #e0a857; background: transparent; border: 2px solid #e0a857; border-radius: 0; height: 48px; padding: 0 12px; }
-input { flex: 1; min-width: 0; }
-input::placeholder { color: #e0a857; }
-button { margin-left: 8px; width: 88px; cursor: pointer; }
-.go { font-style: normal; letter-spacing: 2px; cursor: pointer; margin-top: 12px; }
-input:focus, button:focus { outline: 1px solid #f3dcae; outline-offset: 2px; }
-.msg { min-height: 26px; margin-top: 8px; font-style: italic; font-size: 16px; }
-ul { list-style: none; letter-spacing: 6px; line-height: 2.4; text-transform: uppercase; }
-.rose { display: flex; align-items: center; margin-top: 14px; color: #e0a857; }
-.rose b { flex: 1; height: 1px; background: #e0a857; }
-.rose s { width: 6px; height: 6px; margin: 0 8px; background: #e0a857; transform: rotate(45deg); }
-.rose svg { width: 38px; height: 38px; }
-.hide { display: none; }
-@media (min-width: 600px) {
-  body { padding: 24px; font-size: 22px; }
-  .inner { padding: 30px 40px; }
-  .society { font-size: 19px; letter-spacing: 6px; }
-  h1 { font-size: 52px; }
-  .code { font-size: 34px; letter-spacing: 12px; }
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="frame"><div class="inner">
@@ -71,64 +30,17 @@ ul { list-style: none; letter-spacing: 6px; line-height: 2.4; text-transform: up
   <p class="t"><em>We are often only three steps away from understanding.</em></p>
   <div class="rule"></div>
   <p class="code">ORRN GHHSHU</p>
-  <form id="form" action="#" novalidate>
+  <form id="form" action="#" novalidate onsubmit="return false">
     <input id="entry" type="text" placeholder="Entry" aria-label="Entry" autocomplete="off" autocapitalize="none" spellcheck="false">
-    <button type="submit">Verify</button>
+    <button type="submit" disabled>Verify</button>
   </form>
-  <p class="msg" id="msg" aria-live="polite"></p>
+  <p class="msg" id="msg" aria-live="polite">Verification is not yet available in this development preview.</p>
+<p class="t"><a class="go" style="display:inline-flex;align-items:center;text-decoration:none" href="threshold.html">PREVIEW NEXT PAGE</a></p>
 </main>
-
-<main id="welcome" class="hide">
-  <p class="label">Entry Verified</p>
-  <h1>Beyond the Threshold</h1>
-  <p class="t">What was concealed has not changed.</p>
-  <p class="t">Only your understanding of it has.</p>
-  <div class="rule"></div>
-  <p class="t">There are those who pass through the world, and those who seek to understand it.</p>
-  <p class="t">The Lantern Watch Society exists for the latter.</p>
-  <p class="t">We believe that knowledge is not always given, that meaning is not always apparent, and that the world holds more than can be understood through observation alone.</p>
-  <p class="t">What follows is not a test of what you know, but of what you are willing to discover.</p>
-  <div class="rule"></div>
-  <p class="t">Throughout the world, five fundamental elements reveal themselves in different forms.</p>
-  <p class="t">Earth. Air. Fire. Water. Aether.</p>
-  <p class="t">Each holds a truth. Each bears a question.</p>
-  <p class="t">Their meaning is not confined to these pages.</p>
-  <p class="t">Look beyond what is written. Observe what surrounds you. Consider what others have overlooked.</p>
-  <p class="t">The world itself is part of the archive.</p>
-  <div class="rule"></div>
-  <p class="t">You have crossed the threshold.</p>
-  <p class="t">What you discover beyond it is yours to uncover.</p>
-  <button type="button" class="go" id="enter" style="width:auto;margin-left:0">ENTER THE ARCHIVE</button>
-</main>
-
-<main id="archive" class="hide">
-  <h1>The Archive</h1>
-  <ul><li>Earth</li><li>Air</li><li>Fire</li><li>Water</li><li>Aether</li></ul>
-  <div class="rule"></div>
-</main>
-
 <div class="rose" aria-hidden="true"><b></b><s></s>
   <svg viewBox="-50 -50 100 100"><circle r="28" fill="none" stroke="#e0a857" stroke-width="3"/><path fill="#e0a857" d="M0-50L7-7L38 0L7 7L0 50L-7 7L-38 0L-7-7ZM24-24L9 0L24 24L0 9L-24 24L-9 0L-24-24L0-9Z"/></svg>
 <s></s><b></b></div>
 </div></div>
 
-<script>
-function show(id) {
-  ['puzzle', 'welcome', 'archive'].forEach(function (name) {
-    document.getElementById(name).className = name === id ? '' : 'hide';
-  });
-  window.scrollTo(0, 0);
-}
-document.getElementById('form').addEventListener('submit', function (event) {
-  event.preventDefault();
-  var answer = document.getElementById('entry').value.toLowerCase().replace(/\s+/g, '');
-  if (answer === atob('bG9va2RlZXBlcg==')) {
-    show('welcome');
-  } else {
-    document.getElementById('msg').textContent = 'Understanding remains incomplete.';
-  }
-});
-document.getElementById('enter').addEventListener('click', function () { show('archive'); });
-</script>
 </body>
 </html>
