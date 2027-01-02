@@ -46,11 +46,11 @@
   const entry=document.getElementById('entry');
   const button=document.getElementById('verify');
   const msg=document.getElementById('msg');
-  const expected='a48fbfcc82ad44ea2fa144c565d43b3ff5f7535bce9942a6cab00ea65a6c1b0e';
+  const expected='b113c39331361314f2ed0a871d4989d2ade1d714db678a185e1bf0b366a076dd';
   form.addEventListener('submit',async event=>{
     event.preventDefault();
     if(button.disabled)return;
-    const answer=entry.value.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
+    const answer=entry.value.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,'');
     if(!answer){msg.textContent='Enter your response.';entry.focus();return;}
     button.disabled=true;
     msg.textContent='';
