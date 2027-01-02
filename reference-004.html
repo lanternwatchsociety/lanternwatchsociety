@@ -9,15 +9,6 @@
 .inscription {font-style:italic; margin: 18px auto 22px;}
 .inscription p {margin:0 auto 18px; max-width:30em;}
 .puzzle-art {display:block; width:100%; max-width:420px; margin:16px auto;}
-.wheel-controls {display:flex; justify-content:center; align-items:center; gap:12px; margin:10px 0;}
-.wheel-controls button {width:48px; margin:0; height:42px; font-size:24px; line-height:1;}
-.wheel-controls span {font-size:10px; letter-spacing:2px; color:#e0a857;}
-.history {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; margin:24px auto; max-width:500px;}
-.history button {width:100%; min-width:0; height:auto; margin:0; padding:0; border:0; font:inherit; color:#e0a857; display:flex; flex-direction:column; align-items:stretch; touch-action:manipulation;}
-.history button[aria-pressed=true] {background:#47351e; outline:1px solid #e0a857;}
-.history .event {font-size:clamp(9px,2.7vw,14px); line-height:1.25; min-height:4.8em; display:flex; align-items:center; justify-content:center; overflow-wrap:anywhere; padding:2px;}
-.history .cell {display:grid; place-items:center; height:44px; font-size:24px; border:1px solid #a67e44; border-bottom:0;}
-.history .cell:last-child {border-bottom:1px solid #a67e44;}
 .poly-frame {position:relative; padding:12px;}
 .poly-frame .inner {padding-left:16px;padding-right:16px;}
 .edge {position:absolute; z-index:2; background:#100e0c; color:#e0a857; font-size:clamp(9px,2.4vw,13px); letter-spacing:1px; white-space:nowrap; padding:0 5px; line-height:1.2;}
@@ -42,12 +33,12 @@
 <div class="rule"></div>
 
 <main id="puzzle"><p class="label">Reference 004</p><h1>Within the Chaos</h1><div class="inscription"><p>The world is not without order,<br>only without the eyes to perceive it.</p><p>To understand what lies within,<br>one must first observe their surroundings.</p></div><svg class="puzzle-art" style="max-width:245px" viewBox="0 0 220 220" role="img" aria-label="Unnumbered five by five alphabet grid"><rect x="5" y="5" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="26" y="32" text-anchor="middle" fill="#f3dcae" font-size="18">A</text><rect x="47" y="5" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="68" y="32" text-anchor="middle" fill="#f3dcae" font-size="18">B</text><rect x="89" y="5" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="110" y="32" text-anchor="middle" fill="#f3dcae" font-size="18">C</text><rect x="131" y="5" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="152" y="32" text-anchor="middle" fill="#f3dcae" font-size="18">D</text><rect x="173" y="5" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="194" y="32" text-anchor="middle" fill="#f3dcae" font-size="18">E</text><rect x="5" y="47" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="26" y="74" text-anchor="middle" fill="#f3dcae" font-size="18">F</text><rect x="47" y="47" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="68" y="74" text-anchor="middle" fill="#f3dcae" font-size="18">G</text><rect x="89" y="47" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="110" y="74" text-anchor="middle" fill="#f3dcae" font-size="18">H</text><rect x="131" y="47" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="152" y="74" text-anchor="middle" fill="#f3dcae" font-size="18">I/J</text><rect x="173" y="47" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="194" y="74" text-anchor="middle" fill="#f3dcae" font-size="18">K</text><rect x="5" y="89" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="26" y="116" text-anchor="middle" fill="#f3dcae" font-size="18">L</text><rect x="47" y="89" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="68" y="116" text-anchor="middle" fill="#f3dcae" font-size="18">M</text><rect x="89" y="89" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="110" y="116" text-anchor="middle" fill="#f3dcae" font-size="18">N</text><rect x="131" y="89" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="152" y="116" text-anchor="middle" fill="#f3dcae" font-size="18">O</text><rect x="173" y="89" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="194" y="116" text-anchor="middle" fill="#f3dcae" font-size="18">P</text><rect x="5" y="131" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="26" y="158" text-anchor="middle" fill="#f3dcae" font-size="18">Q</text><rect x="47" y="131" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="68" y="158" text-anchor="middle" fill="#f3dcae" font-size="18">R</text><rect x="89" y="131" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="110" y="158" text-anchor="middle" fill="#f3dcae" font-size="18">S</text><rect x="131" y="131" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="152" y="158" text-anchor="middle" fill="#f3dcae" font-size="18">T</text><rect x="173" y="131" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="194" y="158" text-anchor="middle" fill="#f3dcae" font-size="18">U</text><rect x="5" y="173" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="26" y="200" text-anchor="middle" fill="#f3dcae" font-size="18">V</text><rect x="47" y="173" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="68" y="200" text-anchor="middle" fill="#f3dcae" font-size="18">W</text><rect x="89" y="173" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="110" y="200" text-anchor="middle" fill="#f3dcae" font-size="18">X</text><rect x="131" y="173" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="152" y="200" text-anchor="middle" fill="#f3dcae" font-size="18">Y</text><rect x="173" y="173" width="42" height="42" fill="none" stroke="#e0a857" stroke-width=".8"/><text x="194" y="200" text-anchor="middle" fill="#f3dcae" font-size="18">Z</text></svg>
-  <form id="form" action="#" novalidate onsubmit="return false">
-    <input id="entry" type="text" placeholder="Entry" aria-label="Entry" autocomplete="off" autocapitalize="none" spellcheck="false">
-    <button type="submit" disabled>Verify</button>
+  <form id="form" method="post">
+    <input type="hidden" name="reference" value="004">
+    <input id="entry" name="entry" type="text" placeholder="Entry" aria-label="Entry" autocomplete="off" autocapitalize="none" spellcheck="false" required maxlength="120">
+    <button id="verify" type="submit" disabled>Verify</button>
   </form>
-  <p class="msg" id="msg" aria-live="polite">Verification is not yet available in this development preview.</p>
-<p class="t"><a class="go" style="display:inline-flex;align-items:center;text-decoration:none" href="threshold.html">PREVIEW NEXT PAGE</a></p>
+  <p class="msg" id="msg" aria-live="polite"></p>
 </main>
 <div class="rose" aria-hidden="true"><b></b><s></s>
   <svg viewBox="-50 -50 100 100"><circle r="28" fill="none" stroke="#e0a857" stroke-width="3"/><path fill="#e0a857" d="M0-50L7-7L38 0L7 7L0 50L-7 7L-38 0L-7-7ZM24-24L9 0L24 24L0 9L-24 24L-9 0L-24-24L0-9Z"/></svg>
@@ -55,5 +46,41 @@
 </div></div>
 
 
+<script>
+(function init(document,window,crypto,TextEncoder){
+  const form=document.getElementById('form');
+  const entry=document.getElementById('entry');
+  const button=document.getElementById('verify');
+  const msg=document.getElementById('msg');
+  const expected='20ed7e2bea81f39b432308cd5fe8cb2b27e84a75440547b7a09b289ed43ceb50';
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(button.disabled)return;
+    const answer=entry.value.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,'');
+    if(!answer){msg.textContent='Enter your response.';entry.focus();return;}
+    button.disabled=true;
+    msg.textContent='';
+    try{
+      const buffer=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(answer));
+      const digest=Array.from(new Uint8Array(buffer),b=>b.toString(16).padStart(2,'0')).join('');
+      if(digest===expected){
+        try{window.localStorage.setItem('lanternwatch.initiated','true');}catch(_){}
+        msg.textContent='Entry verified.';
+        window.location.assign('threshold.html');
+      }else{
+        msg.textContent='Look once more.';
+        entry.focus();
+      }
+    }catch(_){
+      msg.textContent='Unable to verify. Please try again.';
+    }finally{
+      button.disabled=false;
+    }
+  });
+  entry.addEventListener('input',()=>{msg.textContent='';});
+  window.addEventListener('pageshow',()=>{button.disabled=false;});
+  button.disabled=false;
+})(document,window,window.crypto,window.TextEncoder);
+</script>
 </body>
 </html>
