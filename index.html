@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beyond the Visible</title>
-<meta name="lantern-verifier" content="">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -44,36 +43,40 @@
 </div></div>
 
 <script>
-(() => {
-  const form = document.getElementById('form');
-  const button = document.getElementById('verify');
-  const msg = document.getElementById('msg');
-  let endpoint = null;
-  try {
-    const url = new URL(document.querySelector('meta[name="lantern-verifier"]').content);
-    if (url.protocol === 'https:' && !url.username && !url.password) endpoint = url.href;
-  } catch (_) {}
-  form.addEventListener('submit', event => {
-    if (!endpoint) {
-      event.preventDefault();
-      return;
+(function init(document,window,crypto,TextEncoder){
+  const form=document.getElementById('form');
+  const entry=document.getElementById('entry');
+  const button=document.getElementById('verify');
+  const msg=document.getElementById('msg');
+  const expected='44fdf624b4cd4ddb26a2b389ecbffac8ba20d72ee8e030ea183c1a8fdd61c683';
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(button.disabled)return;
+    const answer=entry.value.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
+    if(!answer){msg.textContent='Enter your response.';entry.focus();return;}
+    button.disabled=true;
+    msg.textContent='';
+    try{
+      const buffer=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(answer));
+      const digest=Array.from(new Uint8Array(buffer),b=>b.toString(16).padStart(2,'0')).join('');
+      if(digest===expected){
+        try{window.localStorage.setItem('lanternwatch.initiated','true');}catch(_){}
+        msg.textContent='Entry verified.';
+        window.location.assign('threshold.html');
+      }else{
+        msg.textContent='Look once more.';
+        entry.focus();
+      }
+    }catch(_){
+      msg.textContent='Unable to verify. Please try again.';
+    }finally{
+      button.disabled=false;
     }
-    if (!document.getElementById('entry').value.trim()) {
-      event.preventDefault();
-      return;
-    }
-    button.disabled = true;
-    msg.textContent = 'Verifying entry…';
   });
-  if (endpoint) {
-    form.action = endpoint;
-    button.disabled = false;
-    msg.textContent = '';
-  }
-  window.addEventListener('pageshow', () => {
-    if (endpoint) { button.disabled = false; msg.textContent = ''; }
-  });
-})();
+  entry.addEventListener('input',()=>{msg.textContent='';});
+  window.addEventListener('pageshow',()=>{button.disabled=false;});
+  button.disabled=false;
+})(document,window,window.crypto,window.TextEncoder);
 </script>
 </body>
 </html>
