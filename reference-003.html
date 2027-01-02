@@ -12,18 +12,6 @@
 .wheel-controls {display:flex; justify-content:center; align-items:center; gap:12px; margin:10px 0;}
 .wheel-controls button {width:48px; margin:0; height:42px; font-size:24px; line-height:1;}
 .wheel-controls span {font-size:10px; letter-spacing:2px; color:#e0a857;}
-.history {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; margin:24px auto; max-width:500px;}
-.history button {width:100%; min-width:0; height:auto; margin:0; padding:0; border:0; font:inherit; color:#e0a857; display:flex; flex-direction:column; align-items:stretch; touch-action:manipulation;}
-.history button[aria-pressed=true] {background:#47351e; outline:1px solid #e0a857;}
-.history .event {font-size:clamp(9px,2.7vw,14px); line-height:1.25; min-height:4.8em; display:flex; align-items:center; justify-content:center; overflow-wrap:anywhere; padding:2px;}
-.history .cell {display:grid; place-items:center; height:44px; font-size:24px; border:1px solid #a67e44; border-bottom:0;}
-.history .cell:last-child {border-bottom:1px solid #a67e44;}
-.poly-frame {position:relative; padding:12px;}
-.poly-frame .inner {padding-left:16px;padding-right:16px;}
-.edge {position:absolute; z-index:2; background:#100e0c; color:#e0a857; font-size:clamp(9px,2.4vw,13px); letter-spacing:1px; white-space:nowrap; padding:0 5px; line-height:1.2;}
-.edge-top {left:50%;top:0;transform:translate(-50%,-50%);}
-.edge-right {right:0;top:50%;transform:translate(50%,-50%) rotate(90deg);}
-.edge-bottom {left:50%;bottom:0;transform:translate(-50%,50%);}
 </style>
 </head>
 <body>
@@ -49,12 +37,12 @@
 <g id="wheel-letters" fill="#f3dcae" font-size="14" text-anchor="middle"><text>H</text><text>C</text><text>T</text><text>L</text><text>A</text><text>E</text><text>S</text><text>P</text><text>R</text><text>I</text><text>D</text><text>U</text><text>M</text><text>B</text><text>K</text><text>F</text><text>O</text><text>W</text><text>G</text><text>Q</text><text>N</text><text>V</text><text>J</text><text>X</text><text>Y</text><text>Z</text><text>E</text><text>S</text></g>
 <g stroke="#e0a857" fill="none" stroke-width=".6"><ellipse cx="175" cy="175" rx="23" ry="48" transform="rotate(45 175 175)"/><ellipse cx="175" cy="175" rx="23" ry="48" transform="rotate(-45 175 175)"/><circle cx="175" cy="175" r="39" stroke-dasharray="1 5"/></g>
 <g id="wheel-star" stroke="#e0a857" stroke-width=".9"><path d="M175 134L182 168L216 175L182 182L175 216L168 182L134 175L168 168Z" fill="none"/><path d="M175 134V118"/><path d="M175 108L178 118L188 121L178 124L175 134L172 124L162 121L172 118Z" fill="#f3dcae"/><circle cx="175" cy="175" r="8" fill="#211b13"/><circle cx="175" cy="175" r="3" fill="#e0a857"/></g></svg><div class="wheel-controls"><button type="button" id="ccw" aria-label="Rotate counterclockwise">↶</button><span>ALIGN THE SPHERE</span><button type="button" id="cw" aria-label="Rotate clockwise">↷</button></div>
-  <form id="form" action="#" novalidate onsubmit="return false">
-    <input id="entry" type="text" placeholder="Entry" aria-label="Entry" autocomplete="off" autocapitalize="none" spellcheck="false">
-    <button type="submit" disabled>Verify</button>
+  <form id="form" method="post">
+    <input type="hidden" name="reference" value="003">
+    <input id="entry" name="entry" type="text" placeholder="Entry" aria-label="Entry" autocomplete="off" autocapitalize="none" spellcheck="false" required maxlength="120">
+    <button id="verify" type="submit" disabled>Verify</button>
   </form>
-  <p class="msg" id="msg" aria-live="polite">Verification is not yet available in this development preview.</p>
-<p class="t"><a class="go" style="display:inline-flex;align-items:center;text-decoration:none" href="threshold.html">PREVIEW NEXT PAGE</a></p>
+  <p class="msg" id="msg" aria-live="polite"></p>
 </main>
 <div class="rose" aria-hidden="true"><b></b><s></s>
   <svg viewBox="-50 -50 100 100"><circle r="28" fill="none" stroke="#e0a857" stroke-width="3"/><path fill="#e0a857" d="M0-50L7-7L38 0L7 7L0 50L-7 7L-38 0L-7-7ZM24-24L9 0L24 24L0 9L-24 24L-9 0L-24-24L0-9Z"/></svg>
@@ -63,6 +51,42 @@
 
 <script>
 (()=>{let r=11;const tick=document.getElementById('wheel-ticks'),star=document.getElementById('wheel-star'),letters=[...document.querySelectorAll('#wheel-letters text')];function draw(){const tr='rotate('+r*360/28+' 175 175)';tick.setAttribute('transform',tr);star.setAttribute('transform',tr);letters.forEach((l,i)=>{const a=(i+r)*Math.PI*2/28;l.setAttribute('x',175+86*Math.sin(a));l.setAttribute('y',179.5-86*Math.cos(a));});}document.getElementById('ccw').addEventListener('click',()=>{r=(r+27)%28;draw();});document.getElementById('cw').addEventListener('click',()=>{r=(r+1)%28;draw();});draw();})();
+</script>
+<script>
+(function init(document,window,crypto,TextEncoder){
+  const form=document.getElementById('form');
+  const entry=document.getElementById('entry');
+  const button=document.getElementById('verify');
+  const msg=document.getElementById('msg');
+  const expected='2be663431f0072506a04499c2ac99c3232e7adbe3fc679c139a0609aace61bf7';
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(button.disabled)return;
+    const answer=entry.value.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,'');
+    if(!answer){msg.textContent='Enter your response.';entry.focus();return;}
+    button.disabled=true;
+    msg.textContent='';
+    try{
+      const buffer=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(answer));
+      const digest=Array.from(new Uint8Array(buffer),b=>b.toString(16).padStart(2,'0')).join('');
+      if(digest===expected){
+        try{window.localStorage.setItem('lanternwatch.initiated','true');}catch(_){}
+        msg.textContent='Entry verified.';
+        window.location.assign('threshold.html');
+      }else{
+        msg.textContent='Look once more.';
+        entry.focus();
+      }
+    }catch(_){
+      msg.textContent='Unable to verify. Please try again.';
+    }finally{
+      button.disabled=false;
+    }
+  });
+  entry.addEventListener('input',()=>{msg.textContent='';});
+  window.addEventListener('pageshow',()=>{button.disabled=false;});
+  button.disabled=false;
+})(document,window,window.crypto,window.TextEncoder);
 </script>
 </body>
 </html>
