@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reference</title>
+<title>Beyond the Visible</title>
+<!-- Configure the HTTPS server-side verification endpoint before launch. -->
+<meta name="lantern-verifier" content="">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -30,17 +32,49 @@
   <p class="t"><em>We are often only three steps away from understanding.</em></p>
   <div class="rule"></div>
   <p class="code">ORRN GHHSHU</p>
-  <form id="form" action="#" novalidate onsubmit="return false">
-    <input id="entry" type="text" placeholder="Entry" aria-label="Entry" autocomplete="off" autocapitalize="none" spellcheck="false">
-    <button type="submit" disabled>Verify</button>
+  <form id="form" method="post">
+    <input type="hidden" name="reference" value="001">
+    <input id="entry" name="entry" type="text" placeholder="Entry" aria-label="Entry" autocomplete="off" autocapitalize="none" spellcheck="false" required maxlength="120">
+    <button id="verify" type="submit" disabled>Verify</button>
   </form>
-  <p class="msg" id="msg" aria-live="polite">Verification is not yet available in this development preview.</p>
-<p class="t"><a class="go" style="display:inline-flex;align-items:center;text-decoration:none" href="threshold.html">PREVIEW NEXT PAGE</a></p>
+  <p class="msg" id="msg" aria-live="polite">Verification is not yet available.</p>
 </main>
 <div class="rose" aria-hidden="true"><b></b><s></s>
   <svg viewBox="-50 -50 100 100"><circle r="28" fill="none" stroke="#e0a857" stroke-width="3"/><path fill="#e0a857" d="M0-50L7-7L38 0L7 7L0 50L-7 7L-38 0L-7-7ZM24-24L9 0L24 24L0 9L-24 24L-9 0L-24-24L0-9Z"/></svg>
 <s></s><b></b></div>
 </div></div>
 
+<script>
+(() => {
+  const form = document.getElementById('form');
+  const button = document.getElementById('verify');
+  const msg = document.getElementById('msg');
+  let endpoint = null;
+  try {
+    const url = new URL(document.querySelector('meta[name="lantern-verifier"]').content);
+    if (url.protocol === 'https:' && !url.username && !url.password) endpoint = url.href;
+  } catch (_) {}
+  form.addEventListener('submit', event => {
+    if (!endpoint) {
+      event.preventDefault();
+      return;
+    }
+    if (!document.getElementById('entry').value.trim()) {
+      event.preventDefault();
+      return;
+    }
+    button.disabled = true;
+    msg.textContent = 'Verifying entry…';
+  });
+  if (endpoint) {
+    form.action = endpoint;
+    button.disabled = false;
+    msg.textContent = '';
+  }
+  window.addEventListener('pageshow', () => {
+    if (endpoint) { button.disabled = false; msg.textContent = ''; }
+  });
+})();
+</script>
 </body>
 </html>
